@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activity</title>
+
+<style>
+:root {
+    --bg: #f4f4f4; 
+    --text: #222; 
+    --header-bg: #333; 
+    --nav-bg: #444; 
+    --section-bg: #fff;
+}
+
+body.dark {
+    --bg: #121212;
+    --text: #f5f5f5;
+    --header-bg: #1a1a1a;
+    --nav-bg: #222;
+    --section-bg: #1e1e1e;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* HEADER */
+header {
+    background: var(--header-bg);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* NAV */
+nav {
+    background: var(--nav-bg);
+    text-align: center;
+    padding: 12px;
+}
+
+nav a {
+    color: white;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+.toggle-btn, .home-btn {
+    position: fixed;
+    top: 15px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 100;
+}
+
+.toggle-btn {
+    right: 15px;
+    background: #ff9800;
+    color: white;
+}
+
+.home-btn {
+    left: 15px;
+    background: #4caf50;
+    color: white;
+}
+
+/* CONTAINER */
+.main-container {
+    position: relative;
+    min-height: 500px;
+    margin: 30px 20px;
+}
+
+/* SECTIONS */
+section {
+    background: var(--section-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+}
+
+section.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    position: relative;
+}
+
+/* HOME */
+#home {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#home img {
+    width: 280px;
+    height: 280px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: opacity 0.3s ease;
+}
+
+.swap-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#swapBtn {
+    background: transparent;
+    border: none;
+    font-size: 40px;
+    cursor: pointer;
+    color: gray;
+}
+
+/* GAMES LIST */
+#games ul {
+    columns: 3;
+    column-gap: 25px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* PROJECTS IMAGE */
+#projects img {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* BLOG */
+.blog-card p {
+    line-height: 1.7;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+
+.blog-date {
+    font-size: 14px;
+    opacity: 0.6;
+    margin-bottom: 20px;
+}
+
+.blog-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.blog-images img {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.blog-images img:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+    #home {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    #games ul {
+        columns: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+<button class="home-btn" onclick="showSection('home')">🏠 Home</button>
+
+<header>
+    <h1>ACTIVITY🫩</h1>
+</header>
+
+<nav>
+    <a onclick="showSection('about')">About</a>
+    <a onclick="showSection('games')">Games</a>
+    <a onclick="showSection('projects')">Projects</a>
+    <a onclick="showSection('blog')">Blog</a>
+    <a onclick="showSection('contact')">Contact</a>
+</nav>
+
+<div class="main-container">
+
+<!-- HOME -->
+<section id="home" class="active">
+    <div class="swap-container">
+        <button id="swapBtn" onclick="swapImage()">➪</button>
+        <img id="homeImage" src="yes@.png" alt="My Pic">
+    </div>
+    <div>
+        <h2>Welcome Cuh!</h2>
+        <p>Ginagawa mo dito?</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Me</h2>
+    <p>Gusto ko mag-spend ng free time ko sa paglalaro at pag-relax sa days off ko. Mahilig din ako manood ng anime at horror shows/movies. Bukod doon, enjoy din akong maging active at maglaro ng sports tulad ng badminton at basketball.Gusto ko mag-spend ng free time ko sa paglalaro at pag-relax sa days off ko. Mahilig din ako manood ng anime at horror shows/movies, lalo na yung mga nakakakilig, may mind twists, o yung tipong hindi mo inaasahan ang ending. Bukod doon, enjoy din akong maging active at maglaro ng sports tulad ng badminton at basketball, at minsan nakaka-relax rin yung simpleng paglalakad, pag-bike, o kahit pag-chill sa park. Mahilig din akong mag-explore ng mga bagong hobbies, like trying out DIY crafts, drawing, o kahit pag-aaral ng bagong skills online. Kapag may time din, gusto kong magbasa ng mga manga o short stories, at minsan nagpo-photo walks ako para mag-capture ng cool na moments sa paligid. Basically, gusto ko yung balance sa life konting chill, konting adventure, at syempre, konting fun with friends..</p>
+</section>
+
+<!-- GAMES -->
+<section id="games">
+    <h2>Games</h2>
+    <p><i>Eto yung mga nilalaro ko sa PC tuwing day-off ko at wala akong ginagawa sa bahay.</i></p>
+    <ul>
+        <li>Valorant</li>
+        <li>Pubg</li>
+        <li>Roblox</li>
+        <li>Apex Legends</li>
+        <li>Minecraft</li>
+        <li>Repo</li>
+        <li>L4d2</li>
+        <li>L4d</li>
+        <li>Outlast</li>
+        <li>Outlast2</li>
+        <li>Outlast3</li>
+        <li>BloodStrike</li>
+        <li>Farlight34</li>
+        <li>CodWarzone</li>
+        <li>Uma Musume</li>
+        <li>Poppy Playtime</li>
+        <li>League of Legends</li>
+        <li>CrossfirePH</li>
+        <li>Osu!</li>
+        <li>Pointblank</li>
+        <li>RL</li>
+        <li>Csgo2</li>
+        <li>Strinova</li>
+        <li>Dota2</li>
+        <li>Genshin Impact</li>
+        <li>Rainbow Six Siege</li>
+    </ul>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2>Projects</h2>
+    <p><i>mga screenshots ko, diko alam ilalagay kaya yan nalang HAHAHAHAH!</1>.</p>
+    <img src="r.png" alt="My Activity">
+	<img src="tt.png" alt="My Activity">
+	<img src="rr.png" alt="My Activity">
+	<img src="rrr.png" alt="My Activity">
+	<img src="rrrr.png" alt="My Activity">
+	<img src="rrrrr.png" alt="My Activity">
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+    <h2>Blog</h2>
+    <div class="blog-card">
+        <h3>Bonding with Friends</h3>
+        <p class="blog-date">March 2026 | Personal Experience</p>
+
+        <div class="blog-images">
+            <img src="1.png" alt="SM North bonding">
+            <img src="3.png" alt="Japanese themed place">
+            <img src="2.png" alt="Samgyupsal bonding">
+        </div>
+
+        <p>
+            This day was special because nakapag-bonding kami ng friends ko outside school. 
+            Nag-meet kami sa SM North, naglakad-lakad, nagkwentuhan, at nagpicture-picture. 
+            Kahit simple lang, sobrang nakaka-relax siya from school stress.
+        </p>
+
+        <p>
+            After that, pumunta kami sa isang Japanese themed place. 
+            Na-enjoy namin yung ambiance at culture vibes. 
+            Mas naging fun yung experience kasi sama-sama kami.
+        </p>
+
+        <p>
+            Pinaka-highlight ng day yung samgyupsal bonding. 
+            Habang nagluluto at kumakain, tawa lang kami nang tawa 
+            at nag-share ng future plans. 
+            Nakaka-remind siya na importante ang friendship 
+            lalo na sa college life.
+        </p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Phone: 09063451266</p>
+    <p>Email: <a href="mailto:xyrusbanal6@gmail.com">xyrusbanal6@gmail.com</a></p>
+</section>
+
+</div>
+
+<script>
+let images = ["yes@.png", "yes@@.jpg", "yes@@@.jpg", "yes@@@@.jpg"];
+let currentIndex = 0;
+
+function swapImage() {
+    const img = document.getElementById("homeImage");
+    img.style.opacity = 0;
+    setTimeout(() => {
+        currentIndex = (currentIndex + 1) % images.length;
+        img.src = images[currentIndex];
+        img.style.opacity = 1;
+    }, 200);
+}
+
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
+
+function showSection(id) {
+    const sections = document.querySelectorAll("section");
+    sections.forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html>
